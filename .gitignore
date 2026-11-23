@@ -1,4 +1,4 @@
-# Processed data is not yet public; keep the data folder out of git except its README.
+# Processed data is hosted on Zenodo (see data/README.md); keep the data folder out of git except its README.
 data/*
 !data/README.md
 

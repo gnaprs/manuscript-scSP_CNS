@@ -475,7 +475,7 @@ subset['class'].value_counts()
 
 
 ## GET GENES FROM PROTEOMICS DATA - DIRECTLFQ
-volcano_df = pd.read_csv('MANUSCRIPT_Fig2-CNS_DE-directlfq.csv', index_col='Genes')
+volcano_df = pd.read_csv('data/transcriptomics/MANUSCRIPT_Fig2-CNS_DE-directlfq.csv', index_col='Genes')
 
 all_genes = volcano_df.index.to_list()
 up_list = volcano_df[volcano_df['significance']=='upregulated'].index.to_list()
@@ -492,7 +492,7 @@ all_genes.append('Otx2')
 
 
 ## GET GENES FROM PROTEOMICS DATA
-volcano_df_impute = pd.read_csv('MANUSCRIPT_Fig2-CNS_DE-impute.csv', index_col='Genes')
+volcano_df_impute = pd.read_csv('data/transcriptomics/MANUSCRIPT_Fig2-CNS_DE-impute.csv', index_col='Genes')
 
 all_genes_impute = volcano_df_impute.index.to_list()
 up_list_impute = volcano_df_impute[volcano_df_impute['significance']=='upregulated'].index.to_list()
@@ -509,7 +509,7 @@ all_genes_impute.append('Otx2')
 
 
 ## GET GENES FROM PROTEOMICS DATA - DIRECTLFQ
-volcano_df_anxa = pd.read_csv('MANUSCRIPT_Fig3-Anxa_DE-directlfq-relaxed.csv', index_col='Genes')
+volcano_df_anxa = pd.read_csv('data/transcriptomics/MANUSCRIPT_Fig3-Anxa_DE-directlfq-relaxed.csv', index_col='Genes')
 
 all_genes_anxa = volcano_df_anxa.index.to_list()
 up_list_anxa = volcano_df_anxa[volcano_df_anxa['significance']=='upregulated'].index.to_list()
@@ -600,7 +600,7 @@ len(all_genes_triple)
 
 # read in transcriptomics and proteomics data and format nicely for comparison
 
-df_transcriptomics = pd.read_parquet("joined_all_triple.parquet", engine="pyarrow")
+df_transcriptomics = pd.read_parquet("data/transcriptomics/joined_all_triple.parquet", engine="pyarrow")
 df_proteomics_region = pd.read_csv("proteomics_formatted.csv")
 
 

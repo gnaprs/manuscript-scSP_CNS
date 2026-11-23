@@ -1,6 +1,6 @@
 # Data directory for "Molecularly-guided spatial proteomics captures single-cell identity of the healthy and diseased nervous system"
 
-This directory contains the processed input data required to run the analysis notebooks in the accompanying code repository.
+This directory holds the processed input data required to run the analysis notebooks in the accompanying code repository.
 
 **Manuscript:** Molecularly-guided spatial proteomics captures single-cell identity of the healthy and diseased nervous system  
 *DOI: [10.1101/2025.02.10.637505](https://www.biorxiv.org/content/10.1101/2025.02.10.637505v2)*  
@@ -11,51 +11,51 @@ Michael L. Roukes, Tsui-Fen Chou, Viviana Gradinaru*
 \# Equal contribution  
 \* Corresponding author
 
-## Data availability
+The manuscript has been accepted for publication.
 
-Processed proteomics and transcriptomics reports (`.tsv`, `.csv`, `.parquet`) are organized by dataset in the folders listed below. Raw mass spectrometry files are not required to reproduce the figures and can be downloaded from:
+## How to obtain these files
 
-- **MassIVE**: MSV000100704
-- **ProteomeXchange**: PXD074008
+The processed reports total **~4.4 GB** and include individual files larger than GitHub’s 100 MB limit, so they are deposited on Zenodo rather than in the GitHub repository.
 
-At the time of this preprint and ongoing peer review, the processed proteomics reports are available under controlled access through the repository's reviewer mechanism. Researchers requiring access during this period may contact the corresponding authors to request the temporary access credentials. Full public access to all processed datasets will be enabled upon formal publication.
+1. Download the archive from **Zenodo:** *[10.5281/zenodo.23702708](https://zenodo.org/records/23702708)*
+2. Unpack it so the folders below sit inside `data/` in a clone of this repository.
+3. Open the notebooks; they read paths of the form `data/<folder>/report.parquet` (or `report.tsv`).
 
-Transcriptomic reference data were obtained from the Allen Brain Atlas and Dropviz, as described in the manuscript.
+Raw mass spectrometry files are not required to reproduce the figures and can be downloaded from:
+
+- **MassIVE:** [MSV000100704](https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=dd7f039446bd4db79a506b35a8dbb312)
+- **ProteomeXchange:** [PXD074008](https://proteomecentral.proteomexchange.org/ui?pxid=PXD074008)
+
+Transcriptomic reference data were obtained from the Allen Brain Atlas and Dropviz, as described in the manuscript. The pre-joined table used by the transcriptomics notebook is included here.
 
 ## Directory structure
 
-Each folder holds the processed report files for one dataset. File counts refer to the files deposited in each folder.
+Each folder holds processed report files for one dataset. DIA-NN datasets were processed with DIA-NN; bulk datasets in `fixation-bulk/` were processed with Proteome Discoverer (PD).
 
-| Folder | Files | Figure(s) | Description |
-|---|---|---|---|
-| `2505_rna_prot_full` | 138 | Combined; 2, 4, 5 | Full multi-region dataset (`all_region_filtered`); see subsets below |
-| `data2411_size` | 115 | 1 | Size series |
-| `bulk-if` | 18 | 1 | Bulk – immunofluorescence (IF) |
-| `bulk-hcr` | 6 | 1 | Bulk – hybridization chain reaction (HCR) |
-| `bulk-ff` | 6 | 1 | Bulk – fixed-frozen |
-| `2512_Ab-HCR` | 81 | 1 | Single-cell IF and HCR; see subsets below |
-| `2511_ast-SWI-only` | 20 | 4 | Astrocyte SWI dataset; see subsets below |
-| `2511_Mus6moSnpcONLY` | 36 | 6 | 6-month mouse SNpc |
-| `2508_NHP` | 22 | 7 | Non-human primate |
-| `2508_human` | 24 | 7 | Human |
-| `2511_mus3mosnpc` | 28 | S15 | 3-month mouse SNpc |
+| Folder | Key input | Size | Figure(s) / notebook | Description |
+|---|---|---|---|---|
+| `2411_size` | `report.tsv` | 0.95 GB | Fig. 1; revision + preprint notebooks | Size series |
+| `2505_rna_prot_full` | `report.tsv` | 1.72 GB | Combined; Figs. 2, 4, 5 | Full multi-region dataset (`pdata_all_region_filtered`) |
+| `file_annotation.csv` | (this file) | <1 MB | Figs. 2, 4, 5 | Sample annotation table used when cleaning `2505_rna_prot_full` |
+| `fixation-bulk` | PD `*_Proteins.txt` / `*_PeptideGroups.txt` | 51 MB | Fig. 1 | Bulk IF (`AbPBS`), HCR, and fixed-frozen PD exports |
+| `2512_Ab-HCR` | `report.parquet` | 57 MB | Fig. 1 | Single-cell IF and HCR |
+| `2511_ast-SWI-only` | `report.parquet` | 45 MB | Fig. 4 | Astrocyte SWI dataset |
+| `2511_Mus6moSnpcONLY` | `report.parquet` | 31 MB | Fig. 6 | 6-month mouse SNpc |
+| `2511_MusSNPC-1mo-3mo-6mo-combined` | `report.parquet` | 77 MB | Revision notebook | Combined mouse SNpc time course |
+| `2509_human` | `report.parquet` | 74 MB | Revision notebook (human) | Human dataset |
+| `2509_NHP` | `report.parquet` | 53 MB | Revision notebook (NHP) | Non-human primate dataset (Agg+ vs Agg-) |
+| `2607_fixation` | `report.parquet` (+ `report.site_report.parquet`) | 166 MB | `analysis_scSP_fixation.ipynb` | Fixation-method comparison (frozen, PFA, formalin, glutaraldehyde, glyoxal) |
+| `transcriptomics` | `joined_all_triple.parquet` | 1.23 GB | `analysis_scSPmanuscript_transcriptomics.ipynb` | Pre-joined Allen Brain Atlas table plus Fig. 2/3 DE CSVs |
 
-## Subsets used in individual figures
+## Notebook path notes
 
-Several figures use a filtered subset of a larger folder. Subsets are selected by filtering the files in the parent folder, as specified in the notebooks.
-
-| Figure | Analysis | Parent folder | Files used |
-|---|---|---|---|
-| Combined | All regions | `2505_rna_prot_full` | 138 (all) |
-| 2 | Cortex vs SNpc | `2505_rna_prot_full` | 100 |
-| 4 | Astrocyte vs neuron | `2505_rna_prot_full` | 26 |
-| 4 | SWI | `2511_ast-SWI-only` | 10 of 20 |
-| 5 | ANXA+/- | `2505_rna_prot_full` | 33 |
-| 1 | Single-cell IF | `2512_Ab-HCR` | 19 of 81 |
-| 1 | Single-cell HCR | `2512_Ab-HCR` | 16 of 81 |
-
-The bulk datasets in Figure 1 were processed with Proteome Discoverer (PD). All other datasets were processed with DIA-NN.
+- DIA-NN reports are read as `data/<folder>/report.parquet` or `data/<folder>/report.tsv`.
+- Bulk PD files are read from `data/fixation-bulk/`.
+- Sample annotation is read from `data/file_annotation.csv`.
+- The NHP report is read from `data/2509_NHP/report.parquet`.
+- The transcriptomics notebook reads `joined_all_triple.parquet` and the `MANUSCRIPT_Fig*.csv` files from `data/transcriptomics/`.
+- Notebooks are expected to be run from the repository root so that `data/...` paths resolve.
 
 ## Usage
 
-Download the folders required for the figures of interest and place them in a single local directory. The path to this directory is set at the top of each notebook in the code repository and may need to be adjusted. See the code repository for the software environment and setup instructions.
+Download the Zenodo archive, place the folders in `data/`, and set the data path at the top of each notebook if needed. See the code repository README for the software environment and setup instructions.
